@@ -1,0 +1,343 @@
+/* ===== 全局重置 & 背景 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  background: linear-gradient(135deg, #fef9e7 0%, #fde8c8 50%, #f5d5a8 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+.container {
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+}
+
+/* ===== 标题 ===== */
+.app-title {
+  font-size: 28px;
+  color: #8B6914;
+  margin-bottom: 10px;
+  text-shadow: 1px 1px 2px rgba(139, 105, 20, 0.2);
+}
+
+/* ===== 计时器区域 ===== */
+.timer-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mushroom-wrapper {
+  position: relative;
+  width: 200px;
+  height: 220px;
+}
+
+/* ===== 进度环 ===== */
+.progress-ring {
+  transition: stroke-dashoffset 1s linear;
+}
+
+/* ===== 香菇动画 ===== */
+.mushroom-cap {
+  animation: breathe 3s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.03); }
+}
+
+/* 小芽成长动画 */
+.sprout {
+  animation: grow 2s ease-out forwards;
+  animation-play-state: paused;
+}
+
+.sprout-1 { animation-delay: 0s; }
+.sprout-2 { animation-delay: 0.3s; }
+.sprout-3 { animation-delay: 0.6s; }
+
+@keyframes grow {
+  0% { opacity: 0; transform: translateY(10px) scaleY(0.3); }
+  100% { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+/* 计时进行中：小芽生长 */
+.timer-running .sprout {
+  animation-play-state: running;
+}
+
+/* 完成状态：庆祝 */
+.timer-complete .mushroom-cap {
+  animation: celebrate 0.5s ease-in-out 3;
+}
+
+@keyframes celebrate {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* 休息状态：打盹 */
+.timer-resting .eye {
+  transform: scaleY(0.3);
+  transform-origin: center;
+}
+
+.timer-resting .mouth {
+  d: path('M 94 150 Q 100 148 106 150');
+}
+
+/* ===== 时间显示 ===== */
+.time-display {
+  position: absolute;
+  bottom: 75px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 36px;
+  font-weight: 700;
+  color: #5A4510;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+}
+
+.colon {
+  animation: blink 1s step-start infinite;
+  animation-play-state: paused;
+}
+
+.timer-running .colon {
+  animation-play-state: running;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ===== 阶段标签 ===== */
+.phase-label {
+  position: absolute;
+  bottom: 45px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: #8B6914;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 3px 14px;
+  border-radius: 12px;
+}
+
+/* ===== 控制按钮 ===== */
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.btn {
+  padding: 10px 28px;
+  border: none;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-start {
+  background: #6B8E23;
+  color: white;
+}
+.btn-start:hover:not(:disabled) {
+  background: #5a7a1c;
+}
+
+.btn-pause {
+  background: #D4A82C;
+  color: white;
+}
+.btn-pause:hover:not(:disabled) {
+  background: #b8911f;
+}
+
+.btn-stop {
+  background: #c0392b;
+  color: white;
+}
+.btn-stop:hover:not(:disabled) {
+  background: #a93226;
+}
+
+/* ===== 番茄计数 ===== */
+.pomodoro-count {
+  margin-top: 18px;
+  font-size: 16px;
+  color: #8B6914;
+}
+
+.count-value {
+  font-weight: 700;
+  font-size: 22px;
+  color: #6B8E23;
+}
+
+/* ===== 设置按钮 ===== */
+.btn-settings {
+  margin-top: 25px;
+  background: none;
+  border: 2px solid #C4961A;
+  color: #C4961A;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+.btn-settings:hover {
+  background: #C4961A;
+  color: white;
+}
+
+/* ===== 设置面板 ===== */
+.settings-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.settings-overlay.active {
+  display: flex;
+}
+
+.settings-panel {
+  background: #FFFDF5;
+  border-radius: 20px;
+  padding: 30px;
+  width: 320px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.settings-title {
+  font-size: 22px;
+  color: #8B6914;
+  margin-bottom: 20px;
+}
+
+.setting-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: #5A4510;
+}
+
+.setting-group input[type="number"] {
+  width: 60px;
+  padding: 6px 10px;
+  border: 2px solid #E8D5A0;
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: center;
+  background: #FFF;
+}
+
+.setting-group input[type="number"]:focus {
+  outline: none;
+  border-color: #C4961A;
+}
+
+/* 开关 */
+.switch {
+  position: relative;
+  width: 48px;
+  height: 26px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #ccc;
+  border-radius: 26px;
+  transition: 0.3s;
+}
+
+.slider:before {
+  content: "";
+  position: absolute;
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+input:checked + .slider {
+  background: #6B8E23;
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+/* 保存/取消 */
+.btn-save {
+  background: #6B8E23;
+  color: white;
+  width: 100%;
+  margin-top: 10px;
+}
+.btn-save:hover {
+  background: #5a7a1c;
+}
+
+.btn-cancel {
+  background: #E8D5A0;
+  color: #8B6914;
+  width: 100%;
+  margin-top: 8px;
+}
+.btn-cancel:hover {
+  background: #d4c090;
+}
